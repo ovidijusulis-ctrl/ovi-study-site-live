@@ -1938,7 +1938,8 @@
     line-height: 1.65;
   }
 
-  .v2-block-unit[data-v2-roleplay-presentation="scene"] .v2-prose p:last-child {
+  .v2-block-unit[data-v2-roleplay-presentation="scene"] .v2-prose > p:last-child:not(:first-child),
+  .v2-block-unit[data-v2-roleplay-presentation="scene"] .v2-prose > .lesson-player-paragraph:last-child:not(:first-child) > p:last-child {
     margin-top: 16px;
     padding-top: 13px;
     border-top: 1px solid rgba(36, 127, 138, 0.2);
@@ -1946,7 +1947,8 @@
     font-weight: 650;
   }
 
-  .v2-block-unit[data-v2-roleplay-presentation="scene"] .v2-prose p:last-child::before {
+  .v2-block-unit[data-v2-roleplay-presentation="scene"] .v2-prose > p:last-child:not(:first-child)::before,
+  .v2-block-unit[data-v2-roleplay-presentation="scene"] .v2-prose > .lesson-player-paragraph:last-child:not(:first-child) > p:last-child::before {
     content: "Goal";
     display: block;
     margin-bottom: 4px;
