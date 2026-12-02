@@ -1551,7 +1551,7 @@
                 "engine": "sentence_changer",
                 "title": "Sentence Changer · BE",
                 "titleJa": "文チェンジ · be動詞 (am / is / are)",
-                "cue": "Tap Person and Sentence to watch am / is / are move.",
+                "cue": "Tap Person and Sentence to watch am / is / are move, or turn on Word Help & X-Ray above.",
                 "xrayWords": [
                   "i'm",
                   "isn't",
@@ -6409,6 +6409,184 @@
               ],
               "sentenceLabel": "She always walks. / She is always ready."
             },
+            "widgets": [
+              {
+                "id": "u3-how-often-contrast",
+                "engine": "pattern_contrast",
+                "title": "Where Do Frequency Words Go?",
+                "titleJa": "いつも・ふだん・ときどきの置く場所",
+                "titleEs": "¿Dónde van las palabras de frecuencia?",
+                "cue": "Compare word order before the main verb (always drink) against after be (is always), then zap the word-order traps.",
+                "cueJa": "一般動詞の前（always drink）と be 動詞の後ろ（is always）をくらべて、まちがい直しをしよう。",
+                "cueEs": "Compara el orden antes del verbo principal (always drink) y después de be (is always), y corrige los errores.",
+                "config": {
+                  "patterns": [
+                    {
+                      "id": "before-verb",
+                      "label": "BEFORE THE MAIN VERB",
+                      "badge": "always + verb",
+                      "rule": "Put always, usually, sometimes, or never BEFORE ordinary verbs like drink, walk, and eat.",
+                      "ruleJa": "drink / walk / eat など一般動詞の「前」に置きます。",
+                      "forms": {
+                        "telling": {
+                          "tokens": [
+                            {
+                              "text": "I",
+                              "role": "subject"
+                            },
+                            {
+                              "text": "always",
+                              "role": "adverb"
+                            },
+                            {
+                              "text": "drink",
+                              "role": "verb"
+                            },
+                            {
+                              "text": "tea.",
+                              "role": "rest"
+                            }
+                          ]
+                        },
+                        "question": {
+                          "tokens": [
+                            {
+                              "text": "Does",
+                              "role": "helper"
+                            },
+                            {
+                              "text": "Ben",
+                              "role": "subject"
+                            },
+                            {
+                              "text": "usually",
+                              "role": "adverb"
+                            },
+                            {
+                              "text": "walk",
+                              "role": "verb"
+                            },
+                            {
+                              "text": "home?",
+                              "role": "rest"
+                            }
+                          ]
+                        },
+                        "negative": {
+                          "tokens": [
+                            {
+                              "text": "They",
+                              "role": "subject"
+                            },
+                            {
+                              "text": "never",
+                              "role": "adverb"
+                            },
+                            {
+                              "text": "eat",
+                              "role": "verb"
+                            },
+                            {
+                              "text": "late.",
+                              "role": "rest"
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "id": "after-be",
+                      "label": "AFTER BE (AM / IS / ARE)",
+                      "badge": "be + always",
+                      "rule": "Put always, usually, sometimes, or never AFTER am, is, or are.",
+                      "ruleJa": "am / is / are（be動詞）の「あと」に置きます。",
+                      "forms": {
+                        "telling": {
+                          "tokens": [
+                            {
+                              "text": "She",
+                              "role": "subject"
+                            },
+                            {
+                              "text": "is",
+                              "role": "be"
+                            },
+                            {
+                              "text": "always",
+                              "role": "adverb"
+                            },
+                            {
+                              "text": "ready.",
+                              "role": "rest"
+                            }
+                          ]
+                        },
+                        "question": {
+                          "tokens": [
+                            {
+                              "text": "Are",
+                              "role": "be"
+                            },
+                            {
+                              "text": "you",
+                              "role": "subject"
+                            },
+                            {
+                              "text": "usually",
+                              "role": "adverb"
+                            },
+                            {
+                              "text": "at",
+                              "role": "rest"
+                            },
+                            {
+                              "text": "home?",
+                              "role": "rest"
+                            }
+                          ]
+                        },
+                        "negative": {
+                          "tokens": [
+                            {
+                              "text": "We",
+                              "role": "subject"
+                            },
+                            {
+                              "text": "are",
+                              "role": "be"
+                            },
+                            {
+                              "text": "never",
+                              "role": "adverb"
+                            },
+                            {
+                              "text": "late.",
+                              "role": "rest"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ],
+                  "traps": [
+                    {
+                      "bad": "She drinks always tea.",
+                      "badToken": "always",
+                      "good": "She always drinks tea.",
+                      "why": "Put always BEFORE the main verb drinks, not after it.",
+                      "whyJa": "always は一般動詞 drinks の前（always drinks）に置きます。"
+                    },
+                    {
+                      "bad": "We always are late.",
+                      "badToken": "always",
+                      "good": "We are always late.",
+                      "why": "Put always AFTER are (be + always), never before it.",
+                      "whyJa": "be動詞（are）のときは後ろ（are always）に置きます。"
+                    }
+                  ]
+                }
+              }
+            ],
             "lab": {
               "widget": "scale_slider",
               "cue": "Slide from 0% to 100% and switch between an ordinary verb and be to watch word position flip.",
