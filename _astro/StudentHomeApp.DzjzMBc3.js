@@ -1,0 +1,1 @@
+import{t as e}from"./StudentHomeApp.C2vDtqgt.js";export{e as default};
